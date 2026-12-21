@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Funkenlauf – Fast-Shift_J Studios</title>
+<meta name="claude:search" content="Funkenlauf ist ein 2D-Jump-'n'-Run im Browser mit einem kleinen Funken-Roboter. Man läuft, springt, doppelspringt und springt an Wänden ab, sammelt Zahnräder und erreicht die Zielflagge in 12 Leveln in drei Welten: Fabrik, Stadtdächer und Vulkan. Bunte Pixel-Grafik mit orangem Akzent, Touch-Steuerung und Speicherstand im Browser. Ähnlich wie klassische Platformer (Mario, Celeste).">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0d0a1a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="stage">
+  <canvas id="cv" width="320" height="180"></canvas>
+  <div id="hud">
+    <div class="hl" id="lives"></div>
+    <div class="hc"><span id="lname"></span><b id="timer">0.0</b></div>
+    <div class="hr"><img id="gearIc" alt=""><span id="gcount">0/0</span><button id="btnPause" aria-label="Pause">II</button></div>
+  </div>
+  <div id="banner"></div>
+  <div id="hint"></div>
+  <div id="rot">Tipp: Handy quer halten für mehr Platz</div>
+</div>
+
+<div id="touch">
+  <div class="tg">
+    <button data-k="l" aria-label="Links"><svg viewBox="0 0 24 24"><polygon points="18,3 18,21 4,12"/></svg></button>
+    <button data-k="r" aria-label="Rechts"><svg viewBox="0 0 24 24"><polygon points="6,3 6,21 20,12"/></svg></button>
+  </div>
+  <button data-k="j" id="tj" aria-label="Springen"><svg viewBox="0 0 24 24"><polygon points="12,3 21,18 3,18"/></svg><span>SPRUNG</span></button>
+</div>
+
+<!-- Titel -->
+<section class="screen on" id="sc-title">
+  <div class="panel title">
+    <div class="studio">FAST-SHIFT_J STUDIOS PRÄSENTIERT</div>
+    <h1>FUNKENLAUF</h1>
+    <div class="sub">Ein kleiner Funken-Roboter. Drei Welten. Zwölf Level.</div>
+    <div class="btns">
+      <button class="btn big" id="bPlay">SPIELEN</button>
+      <button class="btn" id="bSelect">LEVELAUSWAHL</button>
+      <button class="btn ghost" id="bSound">TON: AN</button>
+    </div>
+    <div class="keys">
+      <span><kbd>←</kbd><kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd> Laufen</span>
+      <span><kbd>LEERTASTE</kbd> / <kbd>↑</kbd> / <kbd>W</kbd> Springen (2× in der Luft, auch an Wänden)</span>
+      <span><kbd>P</kbd> / <kbd>ESC</kbd> Pause</span>
+    </div>
+    <button class="tiny" id="bReset">Fortschritt löschen</button>
+  </div>
+</section>
+
+<!-- Levelauswahl -->
+<section class="screen" id="sc-select">
+  <div class="panel wide">
+    <div class="row"><h2>LEVELAUSWAHL</h2><button class="btn small" id="bBack">ZURÜCK</button></div>
+    <div id="worlds"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+</section>
+
+<!-- Pause -->
+<section class="screen" id="sc-pause">
+  <div class="panel">
+    <h2>PAUSE</h2>
+    <div class="btns">
+      <button class="btn big" id="pResume">WEITER</button>
+      <button class="btn" id="pRestart">NEUSTART</button>
+      <button class="btn" id="pSound">TON: AN</button>
+      <button class="btn ghost" id="pMenu">LEVELAUSWAHL</button>
+    </div>
+  </div>
+</section>
+
+<!-- Ergebnis -->
+<section class="screen" id="sc-result">
+  <div class="panel">
+    <h2 id="rTitle">GESCHAFFT!</h2>
+    <div id="rName" class="sub"></div>
+    <div id="rStars" class="stars"></div>
+    <div id="rStats" class="stats"></div>
+    <div class="btns">
+      <button class="btn big" id="rNext">NÄCHSTES LEVEL</button>
+      <button class="btn" id="rAgain">NOCHMAL</button>
+      <button class="btn ghost" id="rMenu">LEVELAUSWAHL</button>
+    </div>
+  </div>
+</section>
+
+<!-- Game Over -->
+<section class="screen" id="sc-over">
+  <div class="panel">
+    <h2 class="red">KEINE LEBEN MEHR</h2>
+    <div class="sub">Der Funke ist erloschen – aber nur kurz.</div>
+    <div class="btns">
+      <button class="btn big" id="oAgain">NOCH EINMAL</button>
+      <button class="btn ghost" id="oMenu">LEVELAUSWAHL</button>
+    </div>
+  </div>
+</section>
+
+<script src="levels.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
